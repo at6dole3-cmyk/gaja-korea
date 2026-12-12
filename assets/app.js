@@ -381,10 +381,13 @@
       });
     });
     firstValid(attempts).then(function (hit) {
-      if (apply(hit.data, true)) {
-        state.pending = false;
+      var ok = apply(hit.data, true);
+      state.pending = false;
+      if (ok) {
         state.sourceLabel = hit.url;
         try { if (window.gtag) gtag('event', 'rates_loaded', { live: 1 }); } catch (e) {}
+      } else {
+        renderFreshness();
       }
     }).catch(function () {
       state.pending = false;
