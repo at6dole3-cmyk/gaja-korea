@@ -28,6 +28,7 @@
   var state = {
     data: FALLBACK,
     live: false,
+    pending: true,
     sourceLabel: 'last-known snapshot',
     cur: 'USD',
     amounts: { USD: 500, JPY: 50000, EUR: 500 },
@@ -128,6 +129,11 @@
     var dot = $('#freshDot'), txt = $('#freshText');
     var stamp = kstStamp(state.data.generated_at);
     var age = ageHours(state.data.generated_at);
+    if (state.pending && !state.live) {
+      dot.className = 'dot stale';
+      txt.textContent = 'Checking today\u2019s rates\u2026' + (stamp ? ' showing ' + stamp + ' meanwhile' : '');
+      return;
+    }
     if (!state.live) {
       dot.className = 'dot off';
       txt.textContent = 'Live feed unreachable — showing last-known rates' + (stamp ? ' from ' + stamp : '');
@@ -358,13 +364,15 @@
   var retried = false;
   function load() {
     if (tried >= SOURCES.length) {
+      state.pending = false;
       renderFreshness();
-      if (!retried) { retried = true; setTimeout(function () { tried = 0; load(); }, 4000); }
+      if (!retried) { retried = true; setTimeout(function () { tried = 0; state.pending = true; renderFreshness(); load(); }, 5000); }
       return;
     }
     var url = SOURCES[tried++];
     fetchJSON(url, 7000).then(function (data) {
       if (apply(data, true)) {
+        state.pending = false;
         state.sourceLabel = url;
         try { if (window.gtag) gtag('event', 'rates_loaded', { live: 1 }); } catch (e) {}
       } else { load(); }
