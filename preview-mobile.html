@@ -7,9 +7,9 @@
 <title>Gaja Korea — mobile preview</title>
 <style>
   html,body{margin:0;height:100%;background:#12161d;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
-  .stage{display:flex;align-items:flex-start;justify-content:center;gap:18px;padding-top:6px}
-  .col{display:flex;flex-direction:column;gap:6px;align-items:center}
-  .phone{width:390px;height:844px;transform:scale(1.42);transform-origin:top center;background:#fff;border:0;border-radius:26px;box-shadow:0 0 0 6px #000,0 20px 60px rgba(0,0,0,.5)}
+  .stage{display:flex;align-items:flex-start;justify-content:center;gap:16px;padding-top:6px}
+  .col{width:554px;height:1200px;flex:none;position:relative}
+  .phone{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(1.42);transform-origin:top left;background:#fff;border:0;border-radius:26px;box-shadow:0 0 0 6px #000,0 20px 60px rgba(0,0,0,.5)}
   .cap{color:#c9d2de;font-size:13px;letter-spacing:.06em;margin-top:1212px;position:absolute}
 </style>
 </head>
@@ -28,7 +28,10 @@
       f.addEventListener('load', function () {
         setTimeout(function () { try { f.contentWindow.scrollTo(0, Number(y) || 0); } catch (e) {} }, 500);
       });
-      stage.appendChild(f);
+      var col = document.createElement('div');
+      col.className = 'col';
+      col.appendChild(f);
+      stage.appendChild(col);
     });
     document.title = 'Gaja Korea preview · ' + (labels.join(' / ') || ys.join(' / '));
   })();

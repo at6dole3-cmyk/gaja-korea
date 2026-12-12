@@ -329,6 +329,11 @@ body.locked{overflow:hidden}
 .foot p{margin:0 0 7px;color:rgba(255,255,255,.55);font-size:.76rem;line-height:1.5}
 .foot .disc{color:rgba(255,255,255,.45)}
 
+@media (max-width:520px){
+  .hero-cta .btn{flex:1 1 100%}
+  .hero-in{padding:36px 0 22px}
+}
+
 @media (max-width:380px){
   .brand small{display:none}
   .cur-switch button{padding:6px 7px;font-size:.74rem}
