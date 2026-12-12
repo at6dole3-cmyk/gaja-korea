@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Gaja Korea">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17705f"/><stop offset="1" stop-color="#0b3f37"/></linearGradient></defs>
+  <rect width="64" height="64" rx="14" fill="url(#g)"/>
+  <g transform="translate(32 32)">
+    <circle r="17" fill="#fffdf7"/>
+    <path d="M-17 0a17 17 0 0 1 34 0z" fill="#f0b429"/>
+    <path d="M0 0a8.5 8.5 0 0 1 17 0z" fill="#f0b429"/>
+    <path d="M-17 0a8.5 8.5 0 0 0 17 0z" fill="#fffdf7"/>
+    <circle r="17" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.2"/>
+  </g>
+</svg>

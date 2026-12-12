@@ -1,0 +1,20 @@
+{
+  "name": "Gaja Korea — Travel Money & Survival Kit",
+  "short_name": "Gaja Korea",
+  "description": "Live won exchange calculator, today's Korean prices, survival tips, DMZ and K-pop guides, and tap-to-show Korean cards.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fffdf7",
+  "theme_color": "#0b1220",
+  "categories": ["travel", "finance", "navigation"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
