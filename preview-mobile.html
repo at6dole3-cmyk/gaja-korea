@@ -23,7 +23,7 @@
     ys.forEach(function (y, i) {
       var f = document.createElement('iframe');
       f.className = 'phone';
-      f.src = '/gaja-korea/?preview=1&v=' + i;
+      f.src = '/gaja-korea/?preview=1&cb=' + Date.now() + '-' + i;
       f.title = 'Gaja Korea at 390 px, scroll ' + y;
       f.addEventListener('load', function () {
         setTimeout(function () { try { f.contentWindow.scrollTo(0, Number(y) || 0); } catch (e) {} }, 500);
