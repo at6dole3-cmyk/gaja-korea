@@ -330,7 +330,6 @@ body.locked{overflow:hidden}
 .foot .disc{color:rgba(255,255,255,.45)}
 
 @media (max-width:520px){
-  .hero-cta .btn{flex:1 1 100%}
   .hero-in{padding:36px 0 22px}
 }
 
