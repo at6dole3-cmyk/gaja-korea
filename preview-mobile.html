@@ -6,26 +6,31 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Gaja Korea — mobile preview</title>
 <style>
-  html,body{margin:0;height:100%;background:#1b1f27;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
-  .stage{position:fixed;inset:0;display:flex;align-items:flex-start;justify-content:center;gap:40px;padding:0;overflow:hidden}
-  .phone{width:390px;height:844px;transform:scale(1.42);transform-origin:top center;background:#fff;border:0;border-radius:26px;box-shadow:0 0 0 6px #000,0 20px 60px rgba(0,0,0,.5);margin-top:8px}
-  .tag{position:fixed;left:12px;bottom:10px;color:#8f9aab;font-size:12px;letter-spacing:.08em}
+  html,body{margin:0;height:100%;background:#12161d;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+  .stage{display:flex;align-items:flex-start;justify-content:center;gap:18px;padding-top:6px}
+  .col{display:flex;flex-direction:column;gap:6px;align-items:center}
+  .phone{width:390px;height:844px;transform:scale(1.42);transform-origin:top center;background:#fff;border:0;border-radius:26px;box-shadow:0 0 0 6px #000,0 20px 60px rgba(0,0,0,.5)}
+  .cap{color:#c9d2de;font-size:13px;letter-spacing:.06em;margin-top:1212px;position:absolute}
 </style>
 </head>
 <body>
-<div class="stage">
-  <iframe class="phone" id="f" src="/gaja-korea/?preview=3" title="Gaja Korea at 390 px"></iframe>
-</div>
-<div class="tag" id="tag">390 × 844</div>
+<div class="stage" id="stage"></div>
 <script>
   (function () {
-    var f = document.getElementById('f');
-    function scrollIt() {
-      var y = Number(new URLSearchParams(location.search).get('y') || 0);
-      try { f.contentWindow.scrollTo(0, y); } catch (e) {}
-      document.getElementById('tag').textContent = '390 × 844 · scroll ' + y;
-    }
-    f.addEventListener('load', function () { setTimeout(scrollIt, 600); });
+    var ys = (new URLSearchParams(location.search).get('y') || '0').split(',');
+    var labels = (new URLSearchParams(location.search).get('l') || '').split(',');
+    var stage = document.getElementById('stage');
+    ys.forEach(function (y, i) {
+      var f = document.createElement('iframe');
+      f.className = 'phone';
+      f.src = '/gaja-korea/?preview=1&v=' + i;
+      f.title = 'Gaja Korea at 390 px, scroll ' + y;
+      f.addEventListener('load', function () {
+        setTimeout(function () { try { f.contentWindow.scrollTo(0, Number(y) || 0); } catch (e) {} }, 500);
+      });
+      stage.appendChild(f);
+    });
+    document.title = 'Gaja Korea preview · ' + (labels.join(' / ') || ys.join(' / '));
   })();
 </script>
 </body>
