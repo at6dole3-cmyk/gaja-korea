@@ -98,8 +98,8 @@ p{margin:0 0 .8em}
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
 .rate-pill .rp-top{display:flex;align-items:center;justify-content:space-between;font-size:.68rem;font-weight:800;letter-spacing:.08em;color:rgba(255,255,255,.7)}
-.rate-pill .rp-val{font-size:clamp(.95rem,4.2vw,1.16rem);font-weight:850;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
-.rate-pill .rp-val small{font-size:.6rem;font-weight:700;opacity:.7;letter-spacing:.02em}
+.rate-pill .rp-val{font-size:clamp(.95rem,4.2vw,1.16rem);font-weight:850;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rate-pill .rp-val small{display:block;font-size:.6rem;font-weight:700;opacity:.7;letter-spacing:.02em;margin-top:1px}
 .rate-pill .up{color:#7de3b6}.rate-pill .down{color:#ff9c8f}
 .freshness{display:flex;align-items:center;gap:7px;margin-top:12px;font-size:.76rem;color:rgba(255,255,255,.72);flex-wrap:wrap}
 .dot{width:7px;height:7px;border-radius:50%;background:#57d68f;box-shadow:0 0 0 3px rgba(87,214,143,.22);flex:none}
@@ -328,6 +328,12 @@ body.locked{overflow:hidden}
 .foot-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0 14px}
 .foot p{margin:0 0 7px;color:rgba(255,255,255,.55);font-size:.76rem;line-height:1.5}
 .foot .disc{color:rgba(255,255,255,.45)}
+
+@media (max-width:380px){
+  .brand small{display:none}
+  .cur-switch button{padding:6px 7px;font-size:.74rem}
+  .wrap{padding:0 14px}
+}
 
 ::selection{background:var(--gold-soft)}
 

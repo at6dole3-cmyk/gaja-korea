@@ -113,7 +113,7 @@
       var slot = $('[data-mid="' + code + '"]');
       if (slot && m) {
         slot.innerHTML = '₩' + nf(m.price, unit === 100 ? 1 : 2) +
-          '<small>/ ' + (unit === 100 ? '¥100' : CUR[code].sym + '1') + '</small>';
+          '<small>per ' + (unit === 100 ? '¥100' : CUR[code].sym + '1') + '</small>';
       }
       var ch = $('[data-chg="' + code + '"]');
       if (ch && m && isFinite(m.pct)) {
@@ -355,8 +355,13 @@
   }
 
   var tried = 0;
+  var retried = false;
   function load() {
-    if (tried >= SOURCES.length) { renderFreshness(); return; }
+    if (tried >= SOURCES.length) {
+      renderFreshness();
+      if (!retried) { retried = true; setTimeout(function () { tried = 0; load(); }, 4000); }
+      return;
+    }
     var url = SOURCES[tried++];
     fetchJSON(url, 7000).then(function (data) {
       if (apply(data, true)) {
