@@ -360,23 +360,40 @@
       .then(function (j) { clearTimeout(t); return j; }, function (e) { clearTimeout(t); throw e; });
   }
 
-  var tried = 0;
   var retried = false;
+  function firstValid(list) {
+    return new Promise(function (resolve, reject) {
+      var left = list.length;
+      var errs = [];
+      list.forEach(function (p) {
+        p.then(resolve, function (e) { errs.push(e); if (--left === 0) reject(errs); });
+      });
+    });
+  }
+
   function load() {
-    if (tried >= SOURCES.length) {
+    state.pending = true;
+    renderFreshness();
+    var attempts = SOURCES.map(function (url) {
+      return fetchJSON(url, 6000).then(function (data) {
+        if (!valid(data)) throw new Error('bad payload');
+        return { data: data, url: url };
+      });
+    });
+    firstValid(attempts).then(function (hit) {
+      if (apply(hit.data, true)) {
+        state.pending = false;
+        state.sourceLabel = hit.url;
+        try { if (window.gtag) gtag('event', 'rates_loaded', { live: 1 }); } catch (e) {}
+      }
+    }).catch(function () {
       state.pending = false;
       renderFreshness();
-      if (!retried) { retried = true; setTimeout(function () { tried = 0; state.pending = true; renderFreshness(); load(); }, 5000); }
-      return;
-    }
-    var url = SOURCES[tried++];
-    fetchJSON(url, 7000).then(function (data) {
-      if (apply(data, true)) {
-        state.pending = false;
-        state.sourceLabel = url;
-        try { if (window.gtag) gtag('event', 'rates_loaded', { live: 1 }); } catch (e) {}
-      } else { load(); }
-    }).catch(function () { load(); });
+      if (!retried) {
+        retried = true;
+        setTimeout(function () { load(); }, 5000);
+      }
+    });
   }
 
   /* first paint with the snapshot, then go live */
@@ -390,12 +407,12 @@
   /* refresh every 5 minutes while the tab is visible */
   setInterval(function () {
     if (document.visibilityState === 'visible' && ageHours(state.data.generated_at) > 0.12) {
-      tried = 0; load();
+      load();
     }
   }, 300000);
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible' && ageHours(state.data.generated_at) > 0.5) {
-      tried = 0; load();
+      load();
     }
   });
 })();
