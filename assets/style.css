@@ -188,8 +188,8 @@ details.assume li{margin-bottom:4px}
 .banner{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);margin:2px 0 16px;background:#0b1220}
 .banner img{width:100%;height:clamp(150px,32vw,230px);object-fit:cover}
 .banner-cap{
-  position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;color:#fff;font-size:.8rem;font-weight:700;
-  background:linear-gradient(180deg,transparent,rgba(6,11,20,.82));
+  position:absolute;left:0;right:0;bottom:0;padding:46px 16px 12px;color:#fff;font-size:.8rem;font-weight:700;
+  background:linear-gradient(180deg,rgba(6,11,20,0),rgba(6,11,20,.62) 42%,rgba(6,11,20,.94));
 }
 .banner-cap small{display:block;font-weight:600;color:rgba(255,255,255,.78);font-size:.72rem;margin-top:1px}
 
@@ -232,13 +232,13 @@ details.assume li{margin-bottom:4px}
 @media(min-width:780px){.dmz-grid{grid-template-columns:1fr 1fr}}
 .dmz-card{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:13px}
 .dmz-card h4{font-size:.92rem;margin-bottom:5px;display:flex;align-items:center;gap:6px}
-.dmz-card p,.dmz-card li{font-size:.82rem;color:rgba(255,255,255,.78);margin:0 0 5px}
+.dmz-card p,.dmz-card li{font-size:.82rem;color:rgba(255,255,255,.88);margin:0 0 5px}
 .dmz-card ul{margin:4px 0 0;padding-left:17px}
 .dmz-card li{margin-bottom:4px}
 .dmz-card .won{color:var(--gold);font-weight:800}
 .dmz-warn{display:flex;gap:9px;background:rgba(192,57,43,.16);border:1px solid rgba(255,120,105,.4);border-radius:13px;padding:12px 13px;margin-top:12px;font-size:.83rem;color:#ffd9d4}
 .dmz-warn b{color:#fff}
-.dmz-note{font-size:.75rem;color:rgba(255,255,255,.55);margin-top:12px}
+.dmz-note{font-size:.75rem;color:rgba(255,255,255,.64);margin-top:12px}
 .dmz-cost{display:grid;grid-template-columns:1fr;gap:7px;margin-top:10px}
 .cost-row{display:flex;align-items:baseline;gap:8px;padding:8px 10px;background:rgba(255,255,255,.05);border-radius:10px;font-size:.82rem}
 .cost-row .cn{flex:1;color:rgba(255,255,255,.86)}
