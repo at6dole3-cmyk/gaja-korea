@@ -240,7 +240,7 @@
       el.textContent = convertRange(from, to);
     });
     var src = $('#rateSource');
-    if (src) src.textContent = 'mid-market, ' + (state.live ? 'fx-gap feed' : 'last-known snapshot');
+    if (src) src.textContent = 'mid-market, ' + (state.live ? 'live feed' : 'last-known snapshot');
     $$('body [data-cur], .calc-tabs [data-calc-cur]').forEach(function (b) {
       b.setAttribute('aria-pressed', String((b.getAttribute('data-cur') || b.getAttribute('data-calc-cur')) === state.cur));
     });
